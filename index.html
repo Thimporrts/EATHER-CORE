@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Core - Enterprise Software & Cloud Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darker: '#020408',
+                        deep: '#050b14',
+                        surface: '#0d1527',
+                        bordercolor: '#1e293b',
+                        neon: '#38bdf8',
+                        neonglow: 'rgba(56, 189, 248, 0.15)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #020408; color: #f8fafc; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .card-glass { background-color: #0d1527; border: 1px solid #1e293b; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-glass:hover { border-color: #38bdf8; transform: translateY(-3px); box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.12); }
+        .page { display: none; }
+        .page.active { display: block; }
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #080e1a; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 4px; }
+        .bg-grid { background-image: radial-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px); background-size: 28px 28px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-black bg-grid">
+
+    <!-- HEADER CORPORATIVO -->
+    <header class="border-b border-slate-800/80 py-4 px-6 sticky top-0 bg-[#020408]/90 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer select-none" onclick="mudarPagina('home')">
+                <div class="w-10 h-10 rounded-xl bg-sky-400 text-black flex items-center justify-center font-black text-lg shadow-lg shadow-sky-500/25 overflow-hidden">
+                    <img src="logo.jpg" alt="Logo" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentNode.innerHTML='<i class=\'fa-solid fa-network-wired\'></i>';">
+                </div>
+                <div>
+                    <h1 class="text-base font-black tracking-wider text-white uppercase">AETHER <span class="text-sky-400">CORE</span></h1>
+                    <p class="text-[9px] text-slate-400 font-semibold tracking-widest uppercase">Enterprise Solutions</p>
+                </div>
+            </div>
+            
+            <nav class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+                <button onclick="mudarPagina('home')" class="hover:text-sky-400 transition px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-800"><i class="fa-solid fa-house mr-1.5"></i> Início</button>
+                <button onclick="mudarPagina('servicos')" class="hover:text-sky-400 transition px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-800"><i class="fa-solid fa-code mr-1.5"></i> Engenharia & Portfólio</button>
+                <button onclick="mudarPagina('planos')" class="hover:text-sky-400 transition px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-800"><i class="fa-solid fa-server mr-1.5"></i> Planos & Preços</button>
+                <button onclick="mudarPagina('chat')" class="hover:text-sky-400 transition px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-800 relative">
+                    <i class="fa-solid fa-headset mr-1.5"></i> Central de Atendimento
+                    <span id="badge-notif" class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full hidden animate-ping"></span>
+                </button>
+                <button onclick="abrirModalAuth()" class="bg-sky-400 text-black px-4 py-2 rounded-xl shadow-lg shadow-sky-500/10 transition hover:opacity-90 font-black"><i class="fa-solid fa-fingerprint mr-1.5"></i> <span id="btn-auth-text">Acessar Conta</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-7xl w-full mx-auto p-4 sm:p-8 flex-grow">
+
+        <!-- HOME -->
+        <div id="page-home" class="page active">
+            <div class="bg-slate-900/90 border border-slate-800 text-slate-300 font-medium text-center py-3 px-4 rounded-2xl mb-8 text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Servidores Ativos com 99.9% de Uptime — Atendimento Automatizado e Humano Integrado.
+            </div>
+
+            <!-- Hero Section -->
+            <div class="card-glass p-8 sm:p-14 rounded-3xl mb-12 relative overflow-hidden bg-gradient-to-br from-[#0d1527] to-[#060a12]">
+                <div class="absolute right-0 bottom-0 translate-x-12 translate-y-12 text-slate-800/30 text-[14rem] pointer-events-none font-black">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div class="max-w-3xl relative z-10">
+                    <span class="text-[10px] font-bold tracking-widest text-sky-400 bg-sky-950/60 border border-sky-800/50 px-3.5 py-1.5 rounded-full uppercase inline-block mb-6">Software House & Arquitetura Web</span>
+                    <h2 class="text-3xl sm:text-6xl font-black text-white mb-6 tracking-tight leading-none">Desenvolvimento de <span class="text-sky-400">Sistemas de Elite</span></h2>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
+                        Criamos plataformas web avançadas, painéis administrativos restritos, automações em tempo real e bancos de dados seguros para empresas e projetos de grande porte. Segurança absoluta e design exclusivo.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="mudarPagina('planos')" class="bg-sky-400 text-black font-extrabold py-3.5 px-7 rounded-xl text-sm shadow-xl shadow-sky-500/20 hover:opacity-95 transition flex items-center gap-2">
+                            <i class="fa-solid fa-cubes"></i> Ver Planos & Valores
+                        </button>
+                        <button onclick="mudarPagina('chat')" class="bg-slate-900 border border-slate-700 text-white font-bold py-3.5 px-7 rounded-xl text-sm hover:border-sky-400 transition flex items-center gap-2">
+                            <i class="fa-solid fa-headset text-sky-400"></i> Falar com Atendente
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métricas / Estatísticas -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                <div class="card-glass p-6 rounded-2xl text-center">
+                    <span class="text-2xl sm:text-3xl font-black text-white block mb-1">+140</span>
+                    <span class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Sistemas Entregues</span>
+                </div>
+                <div class="card-glass p-6 rounded-2xl text-center">
+                    <span class="text-2xl sm:text-3xl font-black text-sky-400 block mb-1">99.9%</span>
+                    <span class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Uptime Garantido</span>
+                </div>
+                <div class="card-glass p-6 rounded-2xl text-center">
+                    <span class="text-2xl sm:text-3xl font-black text-white block mb-1">24/7</span>
+                    <span class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Suporte & Monitoria</span>
+                </div>
+                <div class="card-glass p-6 rounded-2xl text-center">
+                    <span class="text-2xl sm:text-3xl font-black text-sky-400 block mb-1">100%</span>
+                    <span class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Proteção de Dados</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENGENHARIA & SERVIÇOS -->
+        <div id="page-servicos" class="page">
+            <button onclick="mudarPagina('home')" class="mb-6 text-xs text-sky-400 flex items-center gap-2 hover:underline font-bold">
+                <i class="fa-solid fa-arrow-left"></i> Voltar para o Início
+            </button>
+            <div class="max-w-2xl mb-10">
+                <h2 class="text-3xl font-black text-white mb-2">Engenharia & Soluções</h2>
+                <p class="text-xs text-slate-400">Tecnologias de ponta utilizadas na estruturação de cada projeto desenvolvido pela Aether Core.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card-glass p-6 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-sky-950 border border-sky-800 flex items-center justify-center text-xl mb-4 text-sky-400"><i class="fa-solid fa-database"></i></div>
+                    <h3 class="font-bold text-white text-base mb-2">Bancos de Dados em Tempo Real</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Integração segura com Firestore e PostgreSQL para sincronização instantânea de dados, cadastros e logs de usuários.</p>
+                </div>
+                <div class="card-glass p-6 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-sky-950 border border-sky-800 flex items-center justify-center text-xl mb-4 text-sky-400"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3 class="font-bold text-white text-base mb-2">Painéis Restritos & Autenticação</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Sistemas de login com criptografia de senha, separação rigorosa entre contas comuns e painel administrativo mestre.</p>
+                </div>
+                <div class="card-glass p-6 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-sky-950 border border-sky-800 flex items-center justify-center text-xl mb-4 text-sky-400"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="font-bold text-white text-base mb-2">Atendimento Automatizado & Chat</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Chatbots inteligentes integrados para triagem de planos, auxiliando clientes antes do atendimento humano do CEO.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLANOS -->
+        <div id="page-planos" class="page">
+            <button onclick="mudarPagina('home')" class="mb-6 text-xs text-sky-400 flex items-center gap-2 hover:underline font-bold">
+                <i class="fa-solid fa-arrow-left"></i> Voltar para o Início
+            </button>
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-3">Planos & Investimento</h2>
+                <p class="text-xs text-slate-400">Escolha a infraestrutura ideal para o seu projeto. Cada plano inclui banco de dados e canal de atendimento privado.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Starter -->
+                <div class="card-glass p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Essencial</span>
+                        <h3 class="text-xl font-black text-white mb-2">Starter Core</h3>
+                        <div class="mb-4 pb-4 border-b border-slate-800">
+                            <span class="text-2xl font-black text-sky-400">R$ 120</span> <span class="text-[10px] text-slate-400">único</span>
+                            <span class="block text-xs font-bold text-slate-300 mt-1">+ R$ 35/mês <span class="font-normal text-slate-500">manutenção</span></span>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2.5 mb-6">
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> <strong>Banco de dados</strong> dedicado</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Chat privado com o atendedor</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Painel de login básico</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Layout responsivo mobile/PC</li>
+                        </ul>
+                    </div>
+                    <button onclick="contratarPlano('Starter Core')" class="w-full bg-slate-900 border border-slate-700 hover:border-sky-400 font-bold py-2.5 rounded-xl text-xs text-white transition">Contratar Starter</button>
+                </div>
+                <!-- Pro -->
+                <div class="card-glass p-6 rounded-2xl flex flex-col justify-between relative border-sky-500/50 shadow-xl bg-gradient-to-b from-[#0d1527] to-[#070e1c]">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sky-400 text-black font-black text-[9px] px-3 py-0.5 rounded-full uppercase tracking-wider">Mais Escolhido</div>
+                    <div>
+                        <span class="text-[10px] font-bold text-sky-400 uppercase tracking-widest block mb-1">Avançado</span>
+                        <h3 class="text-xl font-black text-white mb-2">Pro System</h3>
+                        <div class="mb-4 pb-4 border-b border-slate-800">
+                            <span class="text-2xl font-black text-sky-400">R$ 220</span> <span class="text-[10px] text-slate-400">único</span>
+                            <span class="block text-xs font-bold text-slate-300 mt-1">+ R$ 45/mês <span class="font-normal text-slate-500">manutenção</span></span>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2.5 mb-6">
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> <strong>Tudo do Starter</strong> ampliado</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Painel administrativo completo</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Sistema de cargos e permissões</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Maior velocidade e requisições</li>
+                        </ul>
+                    </div>
+                    <button onclick="contratarPlano('Pro System')" class="w-full bg-sky-400 text-black font-extrabold py-2.5 rounded-xl text-xs shadow hover:opacity-90 transition">Contratar Pro</button>
+                </div>
+                <!-- Ultimate -->
+                <div class="card-glass p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Enterprise</span>
+                        <h3 class="text-xl font-black text-white mb-2">Ultimate Full</h3>
+                        <div class="mb-4 pb-4 border-b border-slate-800">
+                            <span class="text-2xl font-black text-sky-400">R$ 280</span> <span class="text-[10px] text-slate-400">único</span>
+                            <span class="block text-xs font-bold text-slate-300 mt-1">+ R$ 65/mês <span class="font-normal text-slate-500">manutenção</span></span>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2.5 mb-6">
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Sistema sob medida ilimitado</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> <strong>Domínio próprio incluso</strong></li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Backups automáticos diários</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Suporte VIP prioritário 24/7</li>
+                        </ul>
+                    </div>
+                    <button onclick="contratarPlano('Ultimate Full')" class="w-full bg-slate-900 border border-slate-700 hover:border-sky-400 font-bold py-2.5 rounded-xl text-xs text-white transition">Contratar Ultimate</button>
+                </div>
+                <!-- Orçamento -->
+                <div class="card-glass p-6 rounded-2xl flex flex-col justify-between border-dashed border-slate-700">
+                    <div>
+                        <span class="text-[10px] font-bold text-sky-400 uppercase tracking-widest block mb-1">Personalizado</span>
+                        <h3 class="text-xl font-black text-white mb-2">Sob Orçamento</h3>
+                        <div class="mb-4 pb-4 border-b border-slate-800">
+                            <span class="text-lg font-black text-sky-400">Flexível</span>
+                            <span class="block text-xs font-bold text-slate-300 mt-1">Valores sob consulta</span>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2.5 mb-6">
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Projetos fora dos padrões</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Análise técnica do escopo</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1.5"></i> Focado estritamente no necessário</li>
+                        </ul>
+                    </div>
+                    <button onclick="mudarPagina('chat')" class="w-full bg-slate-900 border border-slate-700 hover:border-sky-400 font-bold py-2.5 rounded-xl text-xs text-white transition">Negociar no Chat</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUPORTE / CHAT -->
+        <div id="page-chat" class="page">
+            <button onclick="mudarPagina('home')" class="mb-6 text-xs text-sky-400 flex items-center gap-2 hover:underline font-bold">
+                <i class="fa-solid fa-arrow-left"></i> Voltar para o Início
+            </button>
+
+            <!-- PAINEL DO CLIENTE -->
+            <div id="view-cliente-chat" class="max-w-4xl mx-auto card-glass rounded-2xl overflow-hidden border border-slate-800 flex flex-col h-[650px] shadow-2xl">
+                <div class="bg-slate-900 p-4 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-400 text-black flex items-center justify-center font-black">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-xs sm:text-sm">Central de Atendimento Aether Core</h3>
+                            <p class="text-[10px] text-emerald-400 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-ping"></span> Atendedor Automático & CEO Online
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-400"><span id="chat-cliente-nome" class="font-bold text-white">Visitante</span></div>
+                </div>
+
+                <div id="cliente-mensagens-box" class="flex-grow p-4 sm:p-6 overflow-y-auto custom-scroll space-y-4 bg-[#040810]">
+                    <!-- Dinâmico -->
+                </div>
+
+                <div class="p-3 sm:p-4 bg-slate-900 border-t border-slate-800">
+                    <form id="form-chat-cliente" onsubmit="enviarMensagemCliente(event)" class="flex gap-2">
+                        <input type="text" id="input-msg-cliente" required placeholder="Digite sua mensagem (ex: Boa noite, quero saber sobre o plano Pro)..." class="flex-grow bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white focus:border-sky-400 outline-none">
+                        <button type="submit" class="bg-sky-400 text-black font-extrabold px-6 py-3 rounded-xl text-xs shadow hover:opacity-90 transition shrink-0 flex items-center gap-1.5">
+                            <span>Enviar</span> <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- PAINEL DO ATENDENTE / CEO (ADMIN) -->
+            <div id="view-admin-dashboard" class="hidden max-w-7xl mx-auto card-glass rounded-2xl overflow-hidden border border-slate-800 flex flex-col h-[700px] shadow-2xl">
+                <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
+                        <h3 class="font-black text-white text-xs uppercase tracking-wider">Painel Administrativo Master (CEO)</h3>
+                    </div>
+                    <div class="flex gap-2 text-xs">
+                        <button onclick="mudarAbaAdmin('chats')" id="tab-btn-chats" class="px-4 py-2 rounded-lg bg-sky-400 text-black font-bold transition">Chats dos Clientes</button>
+                        <button onclick="mudarAbaAdmin('contas')" id="tab-btn-contas" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 font-bold transition hover:bg-slate-700">Base de Contas & Senhas</button>
+                    </div>
+                </div>
+
+                <!-- Conteúdo Aba Chats -->
+                <div id="admin-content-chats" class="grid grid-cols-1 md:grid-cols-3 flex-grow overflow-hidden">
+                    <div class="bg-slate-900/90 border-r border-slate-800 flex flex-col h-full">
+                        <div class="p-3 border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase">Clientes Ativos</div>
+                        <div id="admin-lista-chats" class="flex-grow overflow-y-auto custom-scroll divide-y divide-slate-800/60"></div>
+                    </div>
+                    <div class="col-span-2 flex flex-col h-full bg-[#040810]">
+                        <div id="admin-chat-header" class="p-4 border-b border-slate-800 bg-slate-900/60 text-xs font-bold text-slate-400">Selecione um cliente ao lado</div>
+                        <div id="admin-mensagens-box" class="flex-grow p-4 overflow-y-auto custom-scroll space-y-4">
+                            <div class="text-center text-xs text-slate-500 py-20">Escolha um cliente para visualizar o chat privado ou assumir a conversa.</div>
+                        </div>
+                        <div class="p-3 bg-slate-900 border-t border-slate-800">
+                            <form id="form-chat-admin" onsubmit="enviarMensagemAdmin(event)" class="flex gap-2">
+                                <input type="text" id="input-msg-admin" disabled required placeholder="Selecione um cliente para responder manualmente..." class="flex-grow bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white focus:border-sky-400 outline-none">
+                                <button type="submit" id="btn-enviar-admin" disabled class="bg-sky-400 text-black font-extrabold px-6 py-3 rounded-xl text-xs shadow hover:opacity-90 transition shrink-0">Responder (CEO)</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo Aba Contas Cadastradas -->
+                <div id="admin-content-contas" class="hidden flex-grow overflow-y-auto custom-scroll p-6 bg-[#040810]">
+                    <h3 class="text-sm font-black text-white mb-4 uppercase tracking-wider"><i class="fa-solid fa-users text-sky-400 mr-2"></i> Contas e Credenciais Cadastradas no Site</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300 border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400 bg-slate-900/50">
+                                    <th class="p-3">Nome do Cliente</th>
+                                    <th class="p-3">E-mail de Acesso</th>
+                                    <th class="p-3">Senha Cadastrada</th>
+                                    <th class="p-3">Data de Registro</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-usuarios-corpo" class="divide-y divide-slate-800/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 text-center py-8 px-4 text-xs text-slate-400 mt-16 bg-[#010205]">
+        <p class="font-bold text-white text-sm">AETHER CORE SYSTEMS ENTERPRISE © 2026</p>
+        <p class="mt-1">High-End Database Architectures & Web Development.</p>
+        <p class="mt-2 text-slate-500">Maceió - Alagoas, Brazil</p>
+    </footer>
+
+    <!-- MODAL DE AUTENTICAÇÃO -->
+    <div id="modal-auth" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="card-glass max-w-sm w-full p-6 rounded-2xl relative border border-slate-700 text-center">
+            <button onclick="fecharModalAuth()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="w-12 h-12 rounded-full bg-sky-400 text-black flex items-center justify-center text-lg mx-auto mb-4 shadow font-black">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 id="auth-modal-title" class="text-xl font-black text-white mb-1">Acessar Sistema</h3>
+            <p id="auth-modal-sub" class="text-xs text-slate-400 mb-6">Entre para abrir seu chat de atendimento privado.</p>
+            
+            <form id="form-auth" onsubmit="realizarAutenticacao(event)">
+                <div id="div-nome-campo" class="mb-3 hidden">
+                    <input type="text" id="auth-nome" placeholder="Seu Nome Completo..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:border-sky-400 outline-none">
+                </div>
+                <div class="mb-3">
+                    <input type="email" id="auth-email" required placeholder="Seu e-mail..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:border-sky-400 outline-none">
+                </div>
+                <div class="mb-4">
+                    <input type="password" id="auth-senha" required placeholder="Sua senha..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:border-sky-400 outline-none">
+                </div>
+                <button type="submit" id="btn-auth-submit" class="w-full bg-sky-400 text-black font-extrabold py-3 rounded-xl text-xs shadow-lg shadow-sky-500/20 hover:opacity-90 transition mb-3">Entrar na Conta</button>
+            </form>
+            <button onclick="alternarModoAuth()" class="text-[11px] text-slate-400 hover:text-sky-400 transition underline">
+                <span id="auth-troca-text">Não tem uma conta? Cadastre-se agora</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS FIREBASE & LOGICA -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, serverTimestamp, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC-cPboJobrxWwueCjxFu8sFRepvBYs8cU",
+            authDomain: "psicostoreavaliacoes.firebaseapp.com",
+            projectId: "psicostoreavaliacoes",
+            storageBucket: "psicostoreavaliacoes.firebasestorage.app",
+            messagingSenderId: "611819399512",
+            appId: "1:611819399512:web:a3937264b514a8f9bd1d2d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const EMAIL_ADMIN = "admin@aethercore.com"; 
+
+        let modoCadastro = false;
+        let usuarioLogado = JSON.parse(localStorage.getItem('aether_usuario_ativo')) || null;
+        let clienteSelecionadoEmail = null;
+
+        window.onload = function() {
+            atualizarEstadoUI();
+        }
+
+        window.mudarPagina = function(paginaId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + paginaId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            if (paginaId === 'chat') {
+                if (!usuarioLogado) {
+                    alert("Por favor, faça login ou cadastre-se para acessar seu atendimento privado!");
+                    abrirModalAuth();
+                    mudarPagina('home');
+                    return;
+                }
+                verificarTipoPainelChat();
+            }
+        }
+
+        function verificarTipoPainelChat() {
+            const viewCliente = document.getElementById('view-cliente-chat');
+            const viewAdmin = document.getElementById('view-admin-dashboard');
+
+            if (usuarioLogado.email.toLowerCase() === EMAIL_ADMIN.toLowerCase()) {
+                viewCliente.classList.add('hidden');
+                viewAdmin.classList.remove('hidden');
+                carregarListaClientesAdmin();
+                carregarTabelaUsuariosAdmin();
+            } else {
+                viewAdmin.classList.add('hidden');
+                viewCliente.classList.remove('hidden');
+                document.getElementById('chat-cliente-nome').textContent = usuarioLogado.nome;
+                carregarMensagensCliente();
+            }
+        }
+
+        window.mudarAbaAdmin = function(aba) {
+            const btnChats = document.getElementById('tab-btn-chats');
+            const btnContas = document.getElementById('tab-btn-contas');
+            const contentChats = document.getElementById('admin-content-chats');
+            const contentContas = document.getElementById('admin-content-contas');
+
+            if (aba === 'chats') {
+                btnChats.className = "px-4 py-2 rounded-lg bg-sky-400 text-black font-bold transition";
+                btnContas.className = "px-4 py-2 rounded-lg bg-slate-800 text-slate-300 font-bold transition hover:bg-slate-700";
+                contentChats.classList.remove('hidden');
+                contentChats.classList.add('grid');
+                contentContas.classList.add('hidden');
+            } else {
+                btnContas.className = "px-4 py-2 rounded-lg bg-sky-400 text-black font-bold transition";
+                btnChats.className = "px-4 py-2 rounded-lg bg-slate-800 text-slate-300 font-bold transition hover:bg-slate-700";
+                contentContas.classList.remove('hidden');
+                contentChats.classList.remove('grid');
+                contentChats.classList.add('hidden');
+                carregarTabelaUsuariosAdmin();
+            }
+        }
+
+        window.abrirModalAuth = function() {
+            if (usuarioLogado) {
+                if (confirm(`Conta logada: ${usuarioLogado.email}\nDeseja sair da conta?`)) {
+                    localStorage.removeItem('aether_usuario_ativo');
+                    usuarioLogado = null;
+                    atualizarEstadoUI();
+                    alert("Você saiu da sua conta.");
+                    mudarPagina('home');
+                }
+                return;
+            }
+            document.getElementById('modal-auth').classList.remove('hidden');
+            document.getElementById('modal-auth').classList.add('flex');
+        }
+
+        window.fecharModalAuth = function() {
+            document.getElementById('modal-auth').classList.remove('flex');
+            document.getElementById('modal-auth').classList.add('hidden');
+        }
+
+        window.alternarModoAuth = function() {
+            modoCadastro = !modoCadastro;
+            const titulo = document.getElementById('auth-modal-title');
+            const sub = document.getElementById('auth-modal-sub');
+            const divNome = document.getElementById('div-nome-campo');
+            const btnSubmit = document.getElementById('btn-auth-submit');
+            const trocaText = document.getElementById('auth-troca-text');
+
+            if (modoCadastro) {
+                titulo.textContent = "Criar Nova Conta";
+                sub.textContent = "Registre-se para iniciar seu atendimento privado.";
+                divNome.classList.remove('hidden');
+                btnSubmit.textContent = "Cadastrar Conta";
+                trocaText.textContent = "Já tem uma conta? Faça login";
+            } else {
+                titulo.textContent = "Acessar Sistema";
+                sub.textContent = "Entre para abrir seu chat de atendimento privado.";
+                divNome.classList.add('hidden');
+                btnSubmit.textContent = "Entrar na Conta";
+                trocaText.textContent = "Não tem uma conta? Cadastre-se agora";
+            }
+        }
+
+        window.realizarAutenticacao = async function(event) {
+            event.preventDefault();
+            const email = document.getElementById('auth-email').value.trim();
+            const senha = document.getElementById('auth-senha').value.trim();
+            const nome = document.getElementById('auth-nome').value.trim();
+
+            if (modoCadastro) {
+                if (!nome) { alert("Por favor, digite seu nome."); return; }
+                usuarioLogado = { nome, email };
+                localStorage.setItem('aether_usuario_ativo', JSON.stringify(usuarioLogado));
+                try {
+                    await addDoc(collection(db, "aether_usuarios"), {
+                        nome, email, senha, criadoEm: serverTimestamp()
+                    });
+                } catch(e) { console.error(e); }
+                alert("Conta criada com sucesso!");
+            } else {
+                let nomeUsuario = email.split('@')[0];
+                if (email.toLowerCase() === EMAIL_ADMIN.toLowerCase()) {
+                    nomeUsuario = "CEO (Master)";
+                }
+                usuarioLogado = { nome: nomeUsuario, email };
+                localStorage.setItem('aether_usuario_ativo', JSON.stringify(usuarioLogado));
+                alert("Login efetuado com sucesso!");
+            }
+            fecharModalAuth();
+            atualizarEstadoUI();
+            mudarPagina('chat');
+        }
+
+        function atualizarEstadoUI() {
+            const btnAuthText = document.getElementById('btn-auth-text');
+            if (usuarioLogado) {
+                btnAuthText.textContent = usuarioLogado.nome;
+            } else {
+                btnAuthText.textContent = "Acessar Conta";
+            }
+        }
+
+        window.contratarPlano = function(nomePlano) {
+            if (!usuarioLogado) {
+                alert("Por favor, faça login ou cadastre-se antes de contratar um plano!");
+                abrirModalAuth();
+                return;
+            }
+            mudarPagina('chat');
+            setTimeout(() => {
+                const inputMsg = document.getElementById('input-msg-cliente');
+                if (inputMsg) {
+                    inputMsg.value = `Quero saber mais detalhes sobre o ${nomePlano}`;
+                    inputMsg.focus();
+                }
+            }, 300);
+        }
+
+        function gerarRespostaAutomatica(mensagemUsuario) {
+            const msg = mensagemUsuario.toLowerCase();
+
+            if (msg.includes('boa noite') || msg.includes('bom dia') || msg.includes('boa tarde') || msg.includes('olá') || msg.includes('oi')) {
+                return "Boa noite! Seja bem-vindo à Central da Aether Core. Como posso ajudar você hoje? Temos planos de sistemas web completos ou podemos conversar sobre um projeto sob medida.";
+            }
+            if (msg.includes('starter') || msg.includes('120')) {
+                return "O **Starter Core** custa R$ 120 (taxa única) + R$ 35/mês de manutenção. Ele inclui banco de dados dedicado, chat privado, painel de login básico e layout responsivo mobile/PC. Perfeito para pequenos projetos!";
+            }
+            if (msg.includes('pro') || msg.includes('220')) {
+                return "O **Pro System** é o nosso plano mais escolhido! Custa R$ 220 (único) + R$ 45/mês de manutenção. Ele entrega tudo do Starter mais um painel administrativo completo, controle de cargos e permissões, e maior velocidade.";
+            }
+            if (msg.includes('ultimate') || msg.includes('280')) {
+                return "O **Ultimate Full** é voltado para empresas (Enterprise). Custa R$ 280 (único) + R$ 65/mês de manutenção. Inclui domínio próprio (.com ou .br) grátis, sistema ilimitado, backups diários e suporte VIP 24/7.";
+            }
+            if (msg.includes('orçamento') || msg.includes('personalizado')) {
+                return "Nosso plano **Sob Orçamento** é flexível! Se a sua ideia é menor ou específica, o preço pode sair bem em conta. Me explique exatamente o que você precisa que eu analiso o escopo para você.";
+            }
+            return "Entendido! Sua mensagem foi registrada com sucesso. O nosso CEO/Atendente principal já foi notificado e poderá responder diretamente a você por aqui em breve.";
+        }
+
+        window.carregarMensagensCliente = async function() {
+            const container = document.getElementById('cliente-mensagens-box');
+            if (!container || !usuarioLogado) return;
+            container.innerHTML = "<div class='text-center text-xs text-slate-500 py-4'>Carregando mensagens...</div>";
+
+            try {
+                const q = query(collection(db, "aether_chats"), where("clienteEmail", "==", usuarioLogado.email));
+                const querySnapshot = await getDocs(q);
+                container.innerHTML = "";
+
+                const docsArray = [];
+                querySnapshot.forEach(doc => docsArray.push(doc.data()));
+                docsArray.sort((a, b) => (a.data && b.data ? a.data.toMillis() - b.data.toMillis() : 0));
+
+                if (docsArray.length === 0) {
+                    container.innerHTML = `
+                        <div class='flex flex-col items-start mb-3'>
+                            <span class="text-[10px] text-sky-400 mb-1 px-1 font-bold">Atendedor Automático (Aether Core)</span>
+                            <div class="max-w-[85%] p-3.5 rounded-2xl text-xs leading-relaxed bg-slate-900 border border-slate-800 text-slate-200 rounded-bl-none">
+                                Boa noite! Como posso ajudar você hoje? Pergunte sobre nossos planos (Starter, Pro, Ultimate) ou tire suas dúvidas sobre desenvolvimento web.
+                            </div>
+                        </div>`;
+                    return;
+                }
+
+                docsArray.forEach((m) => {
+                    const isEU = m.remetente === 'cliente';
+                    const isBot = m.remetente === 'bot';
+                    const div = document.createElement('div');
+                    div.className = `flex flex-col ${isEU ? 'items-end' : 'items-start'} mb-3`;
+                    
+                    let remetenteLabel = 'Você';
+                    let estiloCaixa = 'bg-sky-400 text-black font-medium rounded-br-none shadow';
+                    if (!isEU) {
+                        remetenteLabel = isBot ? 'Atendedor Automático' : 'CEO (Atendente)';
+                        estiloCaixa = 'bg-slate-900 border border-slate-800 text-slate-200 rounded-bl-none';
+                    }
+
+                    div.innerHTML = `
+                        <span class="text-[10px] text-slate-400 mb-1 px-1 font-bold">${remetenteLabel}</span>
+                        <div class="max-w-[85%] p-3.5 rounded-2xl text-xs leading-relaxed ${estiloCaixa}">
+                            ${m.mensagem}
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+                container.scrollTop = container.scrollHeight;
+            } catch (error) {
+                console.error(error);
+                container.innerHTML = "<div class='text-center text-xs text-red-400 py-4'>Erro ao carregar chat.</div>";
+            }
+        }
+
+        window.enviarMensagemCliente = async function(event) {
+            event.preventDefault();
+            if (!usuarioLogado) return;
+
+            const input = document.getElementById('input-msg-cliente');
+            const mensagem = input.value.trim();
+            if (!mensagem) return;
+
+            input.value = "";
+            input.disabled = true;
+
+            try {
+                await addDoc(collection(db, "aether_chats"), {
+                    clienteEmail: usuarioLogado.email,
+                    clienteNome: usuarioLogado.nome,
+                    remetente: 'cliente',
+                    mensagem: mensagem,
+                    data: serverTimestamp()
+                });
+
+                setTimeout(async () => {
+                    const respostaBot = gerarRespostaAutomatica(mensagem);
+                    await addDoc(collection(db, "aether_chats"), {
+                        clienteEmail: usuarioLogado.email,
+                        clienteNome: usuarioLogado.nome,
+                        remetente: 'bot',
+                        mensagem: respostaBot,
+                        data: serverTimestamp()
+                    });
+                    carregarMensagensCliente();
+                }, 800);
+
+                carregarMensagensCliente();
+            } catch (error) {
+                console.error(error);
+                alert("Erro ao enviar mensagem.");
+            } finally {
+                input.disabled = false;
+                input.focus();
+            }
+        }
+
+        window.carregarListaClientesAdmin = async function() {
+            const listaContainer = document.getElementById('admin-lista-chats');
+            if (!listaContainer) return;
+            listaContainer.innerHTML = "<div class='p-4 text-xs text-slate-500 text-center'>Carregando clientes...</div>";
+
+            try {
+                const querySnapshot = await getDocs(collection(db, "aether_chats"));
+                const clientesMap = {};
+
+                querySnapshot.forEach(doc => {
+                    const data = doc.data();
+                    if (data.clienteEmail && data.clienteEmail.toLowerCase() !== EMAIL_ADMIN.toLowerCase()) {
+                        if (!clientesMap[data.clienteEmail]) {
+                            clientesMap[data.clienteEmail] = {
+                                nome: data.clienteNome || data.clienteEmail,
+                                email: data.clienteEmail,
+                                ultimaMsg: data.mensagem
+                            };
+                        } else {
+                            clientesMap[data.clienteEmail].ultimaMsg = data.mensagem;
+                        }
+                    }
+                });
+
+                listaContainer.innerHTML = "";
+                const emails = Object.keys(clientesMap);
+
+                if (emails.length === 0) {
+                    listaContainer.innerHTML = "<div class='p-6 text-center text-xs text-slate-500'>Nenhum cliente iniciou atendimento ainda.</div>";
+                    return;
+                }
+
+                emails.forEach(email => {
+                    const c = clientesMap[email];
+                    const div = document.createElement('div');
+                    div.className = `p-3.5 cursor-pointer hover:bg-slate-800/60 transition flex items-center justify-between ${clienteSelecionadoEmail === email ? 'bg-slate-800/80 border-l-4 border-sky-400' : ''}`;
+                    div.onclick = () => selecionarClienteAdmin(c.email, c.nome);
+                    div.innerHTML = `
+                        <div class="overflow-hidden">
+                            <h4 class="font-bold text-white text-xs truncate">${c.nome}</h4>
+                            <p class="text-[10px] text-slate-400 truncate mt-0.5">${c.ultimaMsg}</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-600 ml-2"></i>
+                    `;
+                    listaContainer.appendChild(div);
+                });
+            } catch (error) {
+                console.error(error);
+                listaContainer.innerHTML = "<div class='p-4 text-xs text-red-400 text-center'>Erro ao carregar lista.</div>";
+            }
+        }
+
+        window.selecionarClienteAdmin = async function(email, nome) {
+            clienteSelecionadoEmail = email;
+            document.getElementById('admin-chat-header').innerHTML = `
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-sky-400 text-black flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                        <h4 class="font-bold text-white text-xs">${nome}</h4>
+                        <p class="text-[10px] text-slate-400">${email}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('input-msg-admin').disabled = false;
+            document.getElementById('btn-enviar-admin').disabled = false;
+            document.getElementById('input-msg-admin').placeholder = `Responder manualmente como CEO para ${nome}...`;
+            carregarMensagensAdminChat(email);
+            carregarListaClientesAdmin();
+        }
+
+        async function carregarMensagensAdminChat(emailCliente) {
+            const container = document.getElementById('admin-mensagens-box');
+            if (!container) return;
+            container.innerHTML = "<div class='text-center text-xs text-slate-500 py-4'>Carregando conversa...</div>";
+
+            try {
+                const q = query(collection(db, "aether_chats"), where("clienteEmail", "==", emailCliente));
+                const querySnapshot = await getDocs(q);
+                container.innerHTML = "";
+
+                const docsArray = [];
+                querySnapshot.forEach(doc => docsArray.push(doc.data()));
+                docsArray.sort((a, b) => (a.data && b.data ? a.data.toMillis() - b.data.toMillis() : 0));
+
+                docsArray.forEach((m) => {
+                    const isAdminMsg = m.remetente === 'admin';
+                    const isBot = m.remetente === 'bot';
+                    const div = document.createElement('div');
+                    div.className = `flex flex-col ${isAdminMsg ? 'items-end' : 'items-start'} mb-3`;
+                    
+                    let label = m.clienteNome;
+                    let estilo = 'bg-slate-900 border border-slate-800 text-slate-200 rounded-bl-none';
+                    if (isAdminMsg) {
+                        label = 'Você (CEO)';
+                        estilo = 'bg-sky-400 text-black font-medium rounded-br-none shadow';
+                    } else if (isBot) {
+                        label = 'Atendedor Automático (Bot)';
+                        estilo = 'bg-slate-900/80 border border-sky-900 text-slate-300 rounded-bl-none';
+                    }
+
+                    div.innerHTML = `
+                        <span class="text-[10px] text-slate-400 mb-1 px-1 font-bold">${label}</span>
+                        <div class="max-w-[80%] p-3.5 rounded-2xl text-xs leading-relaxed ${estilo}">
+                            ${m.mensagem}
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+                container.scrollTop = container.scrollHeight;
+            } catch (error) {
+                console.error(error);
+                container.innerHTML = "<div class='text-center text-xs text-red-400 py-4'>Erro ao carregar chat.</div>";
+            }
+        }
+
+        window.enviarMensagemAdmin = async function(event) {
+            event.preventDefault();
+            if (!clienteSelecionadoEmail) return;
+
+            const input = document.getElementById('input-msg-admin');
+            const mensagem = input.value.trim();
+            if (!mensagem) return;
+
+            input.value = "";
+            input.disabled = true;
+
+            try {
+                await addDoc(collection(db, "aether_chats"), {
+                    clienteEmail: clienteSelecionadoEmail,
+                    clienteNome: "CEO",
+                    remetente: 'admin',
+                    mensagem: mensagem,
+                    data: serverTimestamp()
+                });
+                carregarMensagensAdminChat(clienteSelecionadoEmail);
+                carregarListaClientesAdmin();
+            } catch (error) {
+                console.error(error);
+                alert("Erro ao enviar resposta.");
+            } finally {
+                input.disabled = false;
+                input.focus();
+            }
+        }
+
+        async function carregarTabelaUsuariosAdmin() {
+            const corpoTabela = document.getElementById('tabela-usuarios-corpo');
+            if (!corpoTabela) return;
+            corpoTabela.innerHTML = "<tr><td colspan='4' class='p-4 text-center text-slate-500'>Carregando contas cadastradas...</td></tr>";
+
+            try {
+                const querySnapshot = await getDocs(collection(db, "aether_usuarios"));
+                corpoTabela.innerHTML = "";
+
+                if (querySnapshot.empty) {
+                    corpoTabela.innerHTML = "<tr><td colspan='4' class='p-6 text-center text-slate-500'>Nenhuma conta cadastrada no banco de dados ainda.</td></tr>";
+                    return;
+                }
+
+                querySnapshot.forEach(docSnap => {
+                    const u = docSnap.data();
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-900/50 transition";
+                    tr.innerHTML = `
+                        <td class="p-3 font-bold text-white">${u.nome || 'Não informado'}</td>
+                        <td class="p-3 text-sky-400 font-mono">${u.email}</td>
+                        <td class="p-3 text-emerald-400 font-mono font-bold">${u.senha || '*******'}</td>
+                        <td class="p-3 text-slate-500 text-[11px]">${u.criadoEm ? new Date(u.criadoEm.toMillis()).toLocaleString() : 'Recente'}</td>
+                    `;
+                    corpoTabela.appendChild(tr);
+                });
+            } catch (e) {
+                console.error(e);
+                corpoTabela.innerHTML = "<tr><td colspan='4' class='p-4 text-center text-red-400'>Erro ao carregar base de contas.</td></tr>";
+            }
+        }
+    </script>
+</body>
+</html>
+
